@@ -26,8 +26,11 @@ create {テーブル名}  (
 12. psql -f {テーブル名}_schema.sql -d {データベース名}
 
 #### テーブル一覧
-* data
+* t_file
+file_id,dir_id,type,file_name,size,ext,memo,c_date,m_date,m_user
 
+* t_folder
+dir_id,parent_dir_id,dir_name,memo,c_date,mdate,m_user
 
 # Python
 
