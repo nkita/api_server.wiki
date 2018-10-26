@@ -10,8 +10,8 @@
 7. create role {ユーザ名} with login password '{パスワード}'
 8. create database {データベース名} owner {ユーザ名};
 9. ¥q
-11. su - {ユーザ名}
-10. ファイル作成({テーブル名}_schema.sql)
+10. su - {ユーザ名}
+11. ファイル作成({テーブル名}_schema.sql)
 ```
 create {テーブル名}  (
   key            char(008)     primary key,
@@ -19,8 +19,9 @@ create {テーブル名}  (
   data2          int8,
   data3          int8
 );
+
 ```
-11. psql -f {テーブル名}_schema.sql -d {データベース名}
+12. psql -f {テーブル名}_schema.sql -d {データベース名}
 
 #### テーブル一覧
 * data
