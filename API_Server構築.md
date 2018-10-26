@@ -2,7 +2,9 @@
 
 ## PostgreSQL
 1. useradd {ユーザ名}
-2. yum -y install postgresql postgresql-server.x86_64
+wget https://download.postgresql.org/pub/repos/yum/9.6/redhat/rhel-7-x86_64/pgdg-centos96-9.6-3.noarch.rpm
+rpm -ivh pgdg-centos96-9.6-3.noarch.rpm
+yum -y install postgresql96-server postgresql96-devel postgresql96-contrib
 3. postgresql-setup initdb
 4. systemctl start postgresql
 5. su - postgres
