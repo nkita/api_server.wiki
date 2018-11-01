@@ -14,11 +14,15 @@
 11. CREATE EXTENSION "uuid-ossp"; ※データベースごとに付与となるため注意
 12. ¥dx
 13. select uuid_generate_v1();
-
-
-
 11. ¥q
 12. su - {ユーザ名}
+13. bashrcに以下の情報は記載したほうがよい
+```
+export PGDATABASE={データベース名}
+export PGUSER={ユーザ名}
+export PGPASS={パスワード}
+```
+
 13. ファイル作成({テーブル名}_schema.sql)
 ```
 create {テーブル名}  (
