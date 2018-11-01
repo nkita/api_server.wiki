@@ -11,7 +11,7 @@
 8. psql
 9. create role {ユーザ名} with login password '{パスワード}'
 10. create database {データベース名} owner {ユーザ名};]
-11. CREATE EXTENSION "uuid-ossp";
+11. CREATE EXTENSION "uuid-ossp"; ※データベースごとに付与となるため注意
 12. ¥dx
 13. select uuid_generate_v1();
 
@@ -34,6 +34,7 @@ create {テーブル名}  (
 #### テーブル一覧
 * t_file
 file_id,dir_id,type,file_name,size,ext,memo,c_date,m_date,m_user
+create
 ```
 create table(
 file_id    character varying(100)  primary key,
@@ -47,6 +48,11 @@ c_date     timestamp with timezone,
 m_date     timestamp with timezone,
 m_user     character varying(1000)
 )
+```
+
+insert
+```
+insert into t_file values(uuid_generate_v1(),uuid_generate_v1(),'test',100,100,'testtesttest','2018-11-01','2018-11-01',NULL);
 ```
 
 * t_folder
