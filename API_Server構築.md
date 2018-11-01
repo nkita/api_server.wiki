@@ -5,12 +5,18 @@
 2. wget https://download.postgresql.org/pub/repos/yum/9.6/redhat/rhel-7-x86_64/pgdg-centos96-9.6-3.noarch.rpm
 3. rpm -ivh pgdg-centos96-9.6-3.noarch.rpm
 4. yum -y install postgresql96-server postgresql96-devel postgresql96-contrib
-5. postgresql-setup initdb
-6. systemctl start postgresql
+5. /usr/pgsql-9.6/bin/postgresql96-setup initdb
+6. systemctl start postgresql-9.6
 7. su - postgres
 8. psql
 9. create role {ユーザ名} with login password '{パスワード}'
-10. create database {データベース名} owner {ユーザ名};
+10. create database {データベース名} owner {ユーザ名};]
+11. CREATE EXTENSION "uuid-ossp";
+12. ¥dx
+13. select uuid_generate_v1();
+
+
+
 11. ¥q
 12. su - {ユーザ名}
 13. ファイル作成({テーブル名}_schema.sql)
@@ -28,6 +34,20 @@ create {テーブル名}  (
 #### テーブル一覧
 * t_file
 file_id,dir_id,type,file_name,size,ext,memo,c_date,m_date,m_user
+```
+create table(
+file_id    character varying(100)  primary key,
+dir_id     uuid,
+type       character varying(100),
+file_name  character varying(1000),
+size       numeric,
+ext        varchar(100),
+memo       text,
+c_date     timestamp with timezone,
+m_date     timestamp with timezone,
+m_user     character varying(1000)
+)
+```
 
 * t_folder
 dir_id,parent_dir_id,dir_name,memo,c_date,mdate,m_user
