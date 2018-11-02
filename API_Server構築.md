@@ -65,6 +65,30 @@ dir_id,parent_dir_id,dir_name,memo,c_date,mdate,m_user
 # Python
 1. pip install flask peewee
 
+```
+from flask import Flask, jsonify, request
+from xml.sax.saxutils import *
+import json
+app = Flask(__name__)
+
+@app.route("/", methods=['GET'])
+def hello():
+    return "test"
+
+
+@app.route("/api/<list>/<list2>", methods=['GET','POST'])
+def hello2(list,list2):
+    result = {
+      "Content-Type": "application/json",
+      "Answer":{"Text": "aaa"},
+      "Param":{"list": escape(list),"list2":escape(list2)}
+    }
+    return jsonify(result)
+
+if __name__ == "__main__":
+    app.run(host='0.0.0.0',port=5000,debug=True)
+```
+
 ## API一覧
 |url|概要|
 |--|--|
