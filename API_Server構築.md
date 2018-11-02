@@ -91,9 +91,10 @@ if __name__ == "__main__":
 
 ## API一覧
 |url|概要|
-|--|--|
-|test|test|
+|:--|:--|
+|tesdddddt|tesdddddddt|
 
+advance rest client
 
 # nginx
 
