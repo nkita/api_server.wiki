@@ -65,6 +65,11 @@ dir_id,parent_dir_id,dir_name,memo,c_date,mdate,m_user
 # Python
 1. pip install flask peewee
 
+## API一覧
+|url|概要|
+|--|--|
+|test|test|
+
 
 # nginx
 
