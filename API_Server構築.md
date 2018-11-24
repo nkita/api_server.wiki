@@ -90,9 +90,18 @@ if __name__ == "__main__":
 ```
 
 ## API一覧
+### GET
 |url|概要|
 |:--|:--|
-|tesdddddt|tesdddddddt|
+|http://{FQDN}/{folder or file} |　folder：ファイルの一覧、file：ファイル出力|
+|http://{FQDN}/{folder or file}/detail| フォルダ・ファイルの詳細情報|
+|http://{FQDN}/{ID}/detail| フォルダ・ファイルの詳細情報出力|
+
+### POST
+|url|パラメータ|概要|
+|:--|:--|:--|
+|http://{FQDN}/{folder or file} | file:ファイル |　folder：ファイルの新規登録、存在していたら更新なし、file：パラメータ{file}|
+
 
 advance rest client
 
