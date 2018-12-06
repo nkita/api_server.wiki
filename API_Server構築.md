@@ -65,7 +65,7 @@ insert into t_file values(uuid_generate_v1(),uuid_generate_v1(),'test',100,100,'
 dir_id,parent_dir_id,dir_name,memo,c_date,mdate,m_user
 
 # Python
-1. pip install flask peewee
+1. pip install flask peewee psycopg2
 
 ```
 from flask import Flask, jsonify, request
