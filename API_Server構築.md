@@ -1,5 +1,7 @@
 # nginx + Python + PostgreSQLによるAPIサーバを構築する。
 
+`docker run -d --name postgres96 -e POSTGRES_PASSWORD=test -p 5432:5432 postgres:9.6`
+
 ## PostgreSQL
 1. useradd {ユーザ名}
 2. wget https://download.postgresql.org/pub/repos/yum/9.6/redhat/rhel-7-x86_64/pgdg-centos96-9.6-3.noarch.rpm
