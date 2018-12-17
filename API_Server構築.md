@@ -1,6 +1,20 @@
 # nginx + Python + PostgreSQLによるAPIサーバを構築する。
 
-`docker run -d --name pgs -e POSTGRES_PASSWORD=postgres -e PGDATA=/var/lib/postgresql/data/pgdata -v ~/docker/pgdata:/var/lib/postgresql/data/pgdata -p 5432:5432 postgres:9.6`
+```
+docker run -d --name pgs -e POSTGRES_PASSWORD=postgres -e PGDATA=/var/lib/postgresql/data/pgdata -v ~/docker/pgdata:/var/lib/postgresql/data/pgdata -p 5432:5432 postgres:9.6
+create role app_user with login password 'app_user'
+create database app_db owner app_user;
+CREATE EXTENSION "uuid-ossp"; ※postgresユーザ、app_dbに接続後実行。
+```
+以下app_db
+```
+create table tb_json(
+ id  uuid primary key,
+ parent_id uuid,
+ data jsonb 
+);
+
+```
 
 ## PostgreSQL
 1. useradd {ユーザ名}
@@ -58,8 +72,8 @@ m_user     character varying(1000)
 
 ```
 create table tb_json(
- id  char(100),
- parent_id char(100),
+ id  uuid primary key,
+ parent_id uuid,
  data jsonb 
 );
 ```
