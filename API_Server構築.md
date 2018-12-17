@@ -14,7 +14,11 @@ create table tb_json(
  data jsonb 
 );
 
+例）
+select * from tb_json where data->>'name' LIKE '%'
 ```
+
+
 
 ## PostgreSQL
 1. useradd {ユーザ名}
