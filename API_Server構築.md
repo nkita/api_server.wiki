@@ -1,6 +1,6 @@
 # nginx + Python + PostgreSQLによるAPIサーバを構築する。
 
-`docker run -d --name postgres96 -e POSTGRES_PASSWORD=test -p 5432:5432 postgres:9.6`
+`docker run -d --name pgs -e POSTGRES_PASSWORD=postgres -e PGDATA=/var/lib/postgresql/data/pgdata -v ~/docker/pgdata:/var/lib/postgresql/data/pgdata -p 5432:5432 postgres:9.6`
 
 ## PostgreSQL
 1. useradd {ユーザ名}
