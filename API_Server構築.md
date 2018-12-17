@@ -56,6 +56,14 @@ m_user     character varying(1000)
 )
 ```
 
+```
+create table tb_json(
+ id  char(100),
+ parent_id char(100),
+ data jsonb 
+);
+```
+
 insert
 ```
 insert into t_file values(uuid_generate_v1(),uuid_generate_v1(),'test',100,100,'testtesttest','2018-11-01','2018-11-01',NULL);
