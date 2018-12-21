@@ -1,5 +1,6 @@
 connect_db
 ============
+```
 # coding:utf-8
 import psycopg2, json
 from configparser import ConfigParser
@@ -62,11 +63,13 @@ class connect_DB():
 def response_format(status,str):
     rsp = {"status":status,"data":str}
     return rsp
+```
 ============
 
 
 init_py
 ----
+```
 # coding:utf-8
 from flask import Flask, request, redirect, url_for,jsonify
 from lib import nk_log,connect_db
@@ -122,4 +125,5 @@ def getlist(ID):
 if __name__ == '__main__':
 	app.debug = True
 	app.run(host='0.0.0.0')
+```
 ----
