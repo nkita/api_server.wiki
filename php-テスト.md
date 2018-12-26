@@ -14,44 +14,22 @@ class connect_DB():
     def __init__(self,name):
         pass
     def get_data(self,id):
-        with psycopg2.connect(connect_setting) as conn: 
-            with conn.cursor() as cur:
-                sql =  "SELECT data FROM tb_json where id='"+id+"'"
-                try:
-                    cur.execute(sql)
-                    for row  in cur:
-                        data = row[0]
-                        rsp = response_format(200,data)
-                        return rsp
-                    return response_format(404,"No Data")
-                except Exception as e:
-                    rsp = response_format(500,"System Error")
-                    #todo
-                    # log e
-                    return rsp
-    def get_all_data(self):
-        with psycopg2.connect(connect_setting) as conn: 
-            with conn.cursor(cursor_factory=psycopg2.extras.DictCursor) as cur:
-                sql =  "SELECT * FROM tb_json limit 100"
-                try:
-                    cur.execute(sql)
-                    results = cur.fetchall()
-                    colnames = [col.name for col in cur.description]
+        sql =  "SELECT * FROM tb_json where id='"+id+"'"
+        result = execute_query(sql)
+        if type(result) is list:
+            return response_format(200,result)
+        else:
+            return response_format(500,str(result))
 
-                    records = []
-                    for row in results:
-                        record = {}
-                        for name in colnames:
-                            record.update({name:row[name]})
-                        records.append(record)
-                    print type(records)
-                    rsp = response_format(200,records)
-                    return rsp
-                except Exception as e:
-                    rsp = response_format(500,"System Error")
-                    #todo
-                    # log e
-                    return rsp
+        
+    def get_all_data(self):
+        sql =  "SELECT * FROM tb_json limit 100"
+        result = execute_query(sql)
+        if type(result) is list:
+            return response_format(200,result)
+        else:
+            return response_format(500,str(result))
+            
     def get_parent_id(self,id):
         pass
     def get_child_id(self,paret_id):
@@ -70,8 +48,28 @@ class connect_DB():
                     # log e
         return "aaa"
 
+def fetchall2dict(results,colnames):
+    records = []
+    for row in results:
+        record = {}
+        for name in colnames:
+            record.update({name:row[name]})
+        records.append(record)
+    return records
+
+def execute_query(sql):
+    with psycopg2.connect(connect_setting) as conn: 
+        with conn.cursor(cursor_factory=psycopg2.extras.DictCursor) as cur:
+            try:
+                cur.execute(sql)
+                results = cur.fetchall()
+                colnames = [col.name for col in cur.description]
+                records = fetchall2dict(results,colnames)
+                return records
+            except Exception as e:
+                return e
 
 def response_format(status,data):
-    rsp = {"status":status,"data":data}
+    rsp = {"info":{"status":status,"action":"all","disp_count":len(data)},"records":data}
     return rsp
 ```
