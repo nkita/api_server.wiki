@@ -1,3 +1,4 @@
+```
 # coding:utf-8
 import psycopg2,psycopg2.extras,json
 from configparser import ConfigParser
@@ -73,3 +74,4 @@ class connect_DB():
 def response_format(status,data):
     rsp = {"status":status,"data":data}
     return rsp
+```
