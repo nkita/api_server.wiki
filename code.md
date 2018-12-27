@@ -80,7 +80,7 @@ def execute_query(sql):
 
 def response_format(status,data):
     rsp = {"info":{"status":status,"action":"all","disp_count":len(data)},"records":data}
-    return rsp
+    return jsonify(rsp)
 ```
 ============
 
@@ -105,48 +105,53 @@ logger = nk_log.nk_Log(__name__)
 logger.debug(config["name"]["value"])
 
 conn = connect_db.connect_DB(__name__)
+param = ['s','e']
+param_value = {}
 
 # root document 
 @app.before_request
 def _before_request():
-	print("before request",request)
+	#get parameter and filter
+	param_value = {}
+	for row in param:
+		val = "null"
+		try:
+			val = int(request.args.get(row))
+		except Exception as e:
+			pass
+		if val != "null":
+			param_value.update({row:val})
+	request._param_value_ = param_value
 
-@app.route('/',methods=['GET'])
+@app.route('/',methods=['GET','POST'])
 def index():
-	logger.error("Hello World!")
-	logger.debug("Hello World!")
-	rsp = conn.get_all_data()
-	return  jsonify(rsp)
+	if request.method == 'GET':
+		return  conn.get_all_data()
+	elif request.method == 'POST':
+		try:
+			json_data = request.json
+			conn.insert_data(json_data)
+			rsp = conn.get_all_data()
+			return  rsp
+		except Exception as e:
+			print e		
+			return str(e)
+	else:
+		return "Not found order"
 
-@app.route('/data/<ID>',methods=['GET'])
-def getdata(ID):
-	#無害化処理
-	#ID=nk_filter(ID)
-	#todo file or directory
-	logger.debug("Hello World!")
-	rsp = conn.get_data(ID)
-	return jsonify(rsp)
-
-@app.route('/',methods=['POST'])
-def insert():
-	try:
-		json_data = request.json
-		conn.insert_data(json_data)
-		rsp = conn.get_all_data()
-		return  jsonify(rsp)
-	except Exception as e:
-		print e		
-		return str(e)
-@app.route('/<ID>',methods=['DELETE'])
+@app.route('/<ID>',methods=['GET','DELETE','PUT'])
 def delete(ID):
-	conn.delete_data(ID)
-	return str("aa")
-
-
-@app.after_request
-def _after_request(response):
-
-	return response
+	if request.method == 'GET':
+		logger.debug("Hello World!")
+		rsp = conn.get_data(ID)
+		return rsp
+	elif request.method == 'DELETE':
+		conn.delete_data(ID)
+		return str("aa")
+	elif request.method == 'PUT':
+		return "put"
+	else:
+		return "Not found order"
 
 """
 @app.route('/post', methods=['GET', 'POST'])
