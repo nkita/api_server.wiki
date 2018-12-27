@@ -2,8 +2,10 @@ connect_db
 ============
 ```
 # coding:utf-8
-import psycopg2, json
+import psycopg2,psycopg2.extras,json
 from configparser import ConfigParser
+from flask import Flask, request, redirect, url_for,jsonify
+
 config = ConfigParser()
 #config.read('~/Desktop/work/Flask/api_server/ini/config.ini')
 config.read('../ini/config.ini')
@@ -14,43 +16,32 @@ class connect_DB():
     def __init__(self,name):
         pass
     def get_data(self,id):
-        with psycopg2.connect(connect_setting) as conn: 
-            with conn.cursor() as cur:
-                sql =  "SELECT data FROM tb_json where id='"+id+"'"
-                try:
-                    cur.execute(sql)
-                    for row  in cur:
-                        data = row[0]
-                        rsp = response_format(200,data)
-                        return rsp
-                    return response_format(404,"No Data")
-                except Exception as e:
-                    rsp = response_format(500,"System Error")
-                    #todo
-                    # log e
-                    return rsp
+        sql =  "SELECT * FROM tb_json where id='"+id+"'"
+        result = execute_query(sql)
+        if type(result) is list:
+            return response_format(200,result)
+        else:
+            return response_format(500,str(result))
+
+        
     def get_all_data(self):
-        with psycopg2.connect(connect_setting) as conn: 
-            with conn.cursor() as cur:
-                sql =  "SELECT * FROM tb_json limit 100"
-                try:
-                    cur.execute(sql)
-                    return cur.fetchall()
-                except Exception as e:
-                    rsp = response_format(500,"System Error")
-                    #todo
-                    # log e
-                    return rsp
+        sql =  "SELECT * FROM tb_json limit 100"
+        result = execute_query(sql)
+        if type(result) is list:
+            return response_format(200,result)
+        else:
+            return response_format(500,str(result))
+
     def get_parent_id(self,id):
         pass
     def get_child_id(self,paret_id):
         pass
-    def insert_data(self,data):
+    def insert_data(self,json_data):
         with psycopg2.connect(connect_setting) as conn: 
             with conn.cursor() as cur:
                 sql =  "INSERT INTO tb_json(id,parent_id,data) values (uuid_generate_v1(),NULL,jsonb(%s))"
                 try:
-                    cur.execute(sql, [json.dumps(data)])
+                    cur.execute(sql, [json.dumps(json_data)])
                 except Exception as e:
                     rsp = response_format(500,"System Error")
                     print(e)
@@ -59,9 +50,29 @@ class connect_DB():
                     # log e
         return "aaa"
 
+def fetchall2dict(results,colnames):
+    records = []
+    for row in results:
+        record = {}
+        for name in colnames:
+            record.update({name:row[name]})
+        records.append(record)
+    return records
 
-def response_format(status,str):
-    rsp = {"status":status,"data":str}
+def execute_query(sql):
+    with psycopg2.connect(connect_setting) as conn: 
+        with conn.cursor(cursor_factory=psycopg2.extras.DictCursor) as cur:
+            try:
+                cur.execute(sql)
+                results = cur.fetchall()
+                colnames = [col.name for col in cur.description]
+                records = fetchall2dict(results,colnames)
+                return records
+            except Exception as e:
+                return e
+
+def response_format(status,data):
+    rsp = {"info":{"status":status,"action":"all","disp_count":len(data)},"records":data}
     return rsp
 ```
 ============
@@ -71,6 +82,7 @@ init_py
 ----
 ```
 # coding:utf-8
+import json
 from flask import Flask, request, redirect, url_for,jsonify
 from lib import nk_log,connect_db
 from configparser import ConfigParser
@@ -81,14 +93,18 @@ config.read('ini/config.ini')
 # ログ初期設定
 
 app = Flask(__name__)
+app.config['JSON_AS_ASCII'] = False
 logger = nk_log.nk_Log(__name__)
 logger.debug(config["name"]["value"])
 
 conn = connect_db.connect_DB(__name__)
-conn.get_data("4c6031fc-0206-11e9-8e9a-0242ac110002")
 
-# root document
-@app.route('/')
+# root document 
+@app.before_request
+def _before_request():
+	print("before request",request)
+
+@app.route('/',methods=['GET'])
 def index():
 	logger.error("Hello World!")
 	logger.debug("Hello World!")
@@ -104,12 +120,22 @@ def getdata(ID):
 	rsp = conn.get_data(ID)
 	return jsonify(rsp)
 
+@app.route('/',methods=['POST'])
+def insert():
+	try:
+		json_data = request.json
+		conn.insert_data(json_data)
+		rsp = conn.get_all_data()
+		return  jsonify(rsp)
+	except Exception as e:
+		print e		
+		return str(e)
 
-@app.route('/post/<DATA>',methods=['GET'])
-def postdata(DATA):
-	conn.insert_data(DATA)
-	rsp = conn.get_all_data()
-	return  jsonify(rsp)
+@app.after_request
+def _after_request(response):
+
+	return response
+
 """
 @app.route('/post', methods=['GET', 'POST'])
 def post():
@@ -119,11 +145,12 @@ def post():
 """
 # データベースのファイル一覧を取得
 def getlist(ID):
-
 	return "aaa"
+
+
 
 if __name__ == '__main__':
 	app.debug = True
-	app.run(host='0.0.0.0')
+	app.run(host='0.0.0.0',port=7777)
 ```
 ----
