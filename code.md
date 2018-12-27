@@ -31,7 +31,7 @@ class connect_DB():
             return response_format(200,result)
         else:
             return response_format(500,str(result))
-
+    
     def get_parent_id(self,id):
         pass
     def get_child_id(self,paret_id):
@@ -49,6 +49,13 @@ class connect_DB():
                     #todo
                     # log e
         return "aaa"
+    def delete_data(self,id):
+        sql =  "DELETE FROM tb_json where id='"+id+"'"
+        result = execute_query(sql)
+        if type(result) is list:
+            return response_format(200,result)
+        else:
+            return response_format(500,str(result))
 
 def fetchall2dict(results,colnames):
     records = []
@@ -130,6 +137,11 @@ def insert():
 	except Exception as e:
 		print e		
 		return str(e)
+@app.route('/<ID>',methods=['DELETE'])
+def delete(ID):
+	conn.delete_data(ID)
+	return str("aa")
+
 
 @app.after_request
 def _after_request(response):
