@@ -11,6 +11,8 @@ CREATE EXTENSION "uuid-ossp"; ※postgresユーザ、app_dbに接続後実行。
 create table tb_json(
  id  uuid primary key,
  parent_id uuid,
+ add_date timestamp,
+ modify_date timestamp,
  data jsonb 
 );
 
