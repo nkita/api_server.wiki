@@ -13,7 +13,8 @@ create table tb_json(
  parent_id uuid,
  add_date timestamp without time zone,
  modify_date timestamp without time zone,
- data jsonb 
+ data jsonb,
+ type text
 );
 
 例）
