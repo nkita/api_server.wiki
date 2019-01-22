@@ -17,6 +17,15 @@ create table tb_json(
  type text
 );
 
+type d:
+ {"title":"サンプルディレクトリ","memo":"このメモは・・・・・"}
+ {"title":"01_マイピクチャ","memo":"このメモは・・・・・"}
+ {"title":"02_マイドキュメント","memo":"このメモは・・・・・"}
+ {"title":"02_02_サブドキュメント","memo":"このメモは・・・・・"}
+
+
+type f:
+ {"title":"サンプルファイル","ext":"pdf","filepath":"/***/***/***.pdf","memo":"このファイルは・・・・・"}
 例）
 select * from tb_json where data->>'name' LIKE '%'
 ```
