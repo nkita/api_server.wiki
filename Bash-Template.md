@@ -1,3 +1,4 @@
+```
 #!/bin/bash
 << comment
 Name
@@ -136,3 +137,4 @@ do
   output_log ${LOGFILE} "2D Array loop [${_2d_array}]=[${_loop_2d_array[${_2d_array}]}]"
 done
 # direct => ${_loop_2d_array["c1"]}
+```
