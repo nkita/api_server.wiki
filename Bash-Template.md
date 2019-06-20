@@ -66,6 +66,20 @@ check_path(){
 ARG1=$1
 ARG2=$2
 
+# コマンド存在チェック
+_command_list=(
+    "find"
+    "wget"
+    "ss"
+)
+for _command in "${_command_list[@]}" ; do
+  which ${_command}
+  if [ "$?" != "0" ]; then
+        output_log ${LOGFILE} "${_command}: no find " "E"  
+        exit 1;
+  fi
+done
+
 #以下より先は削除して流用可能
 output_log ${LOGFILE} "新しくログを記録します。" "R"
 output_log ${LOGFILE} "Arg1=[${ARG1}], Arg2=[${ARG2}]"
