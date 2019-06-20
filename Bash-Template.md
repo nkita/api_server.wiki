@@ -13,6 +13,11 @@ Description
 Revision
   2019.05.20 new
 comment
+
+# スクリプト設定
+## ログファイルへの出力 y or n
+LOG_OUTPUT_OPTION="n"
+
 # グローバ変数定義エリア
 LOGFILE="/tmp/template.log"
 WORK_PATH=""
@@ -45,11 +50,16 @@ output_log(){
         _option_message="Info"
     fi
 
-    if [ "${_option}" = "R" ];then
-        echo -e "[`date "+%Y/%m/%d-%H:%M:%S"]`[${_option_message}] ${_message} " > ${_filepath} 2>&1
+    if [ "${LOG_OUTPUT_OPTION}" = "y" ];then
+        if [ "${_option}" = "R" ];then
+            echo -e "[`date "+%Y/%m/%d-%H:%M:%S"]`[${_option_message}] ${_message} " > ${_filepath} 2>&1
+        else
+            echo -e "[`date "+%Y/%m/%d-%H:%M:%S"]`[${_option_message}] ${_message} " >> ${_filepath} 2>&1
+        fi
     else
-        echo -e "[`date "+%Y/%m/%d-%H:%M:%S"]`[${_option_message}] ${_message} " >> ${_filepath} 2>&1
+      echo -e "[`date "+%Y/%m/%d-%H:%M:%S"]`[${_option_message}] ${_message} "
     fi
+    
 }
 
 ## ファイル・ディレクトリ存在チェック
